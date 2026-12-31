@@ -210,13 +210,10 @@
       actions.className = "actions";
       actions.append(makeLink("GitHub", repo.html_url));
       const download = repo.release?.assets?.find(asset => asset.name && asset.browser_download_url);
-      if (download) {
-        actions.append(makeLink("Download", download.browser_download_url, true));
-      } else if (repo.release) {
-        actions.append(makeLink("Latest release", repo.release.html_url, true));
-      } else {
-        actions.append(makeLink("Releases", `${repo.html_url}/releases`, true));
-      }
+      const downloadUrl = download
+        ? `https://github.com/${owner}/${encodeURIComponent(repo.name)}/releases/latest/download/${encodeURIComponent(download.name)}`
+        : repo.release?.html_url || `${repo.html_url}/releases`;
+      actions.append(makeLink("Download", downloadUrl, true));
 
       content.append(titleRow, description, actions);
       card.append(art, content);
