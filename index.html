@@ -3,40 +3,273 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>My website</title>
+  <meta name="theme-color" content="#10111a">
+  <meta name="description" content="Audio plugins and creative tools by sl2365.">
+  <title>Dead Channel Audio</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #10111a;
+      color: #f5f4f8;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      --muted: #a6a5b4;
+      --line: rgba(255, 255, 255, .1);
+      --accent: #b9a1ff;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 320px; }
+    a { color: inherit; }
+
+    .shell { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 76px 0 50px;
+      border-bottom: 1px solid var(--line);
+      background:
+        radial-gradient(ellipse at 82% 10%, rgba(123, 83, 230, .28), transparent 36%),
+        radial-gradient(ellipse at 15% 100%, rgba(35, 157, 166, .16), transparent 34%);
+    }
+    .eyebrow {
+      margin: 0 0 15px;
+      color: var(--accent);
+      font-size: .76rem;
+      font-weight: 750;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    h1 { margin: 0; font-size: clamp(2.6rem, 7vw, 5.4rem); line-height: .98; letter-spacing: -.065em; }
+    .intro { max-width: 570px; margin: 22px 0 0; color: #c0bfcc; font-size: 1.08rem; line-height: 1.7; }
+    .hero-link { display: inline-flex; margin-top: 23px; color: #ded5ff; font-weight: 650; text-decoration: none; }
+    .hero-link:hover { text-decoration: underline; }
+
+    main { padding: 38px 0 70px; }
+    .toolbar { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin-bottom: 22px; }
+    h2 { margin: 0; font-size: 1.35rem; letter-spacing: -.025em; }
+    .count { margin: 7px 0 0; color: var(--muted); font-size: .9rem; }
+    .search {
+      width: min(290px, 100%);
+      padding: 11px 14px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      outline: none;
+      background: #191a25;
+      color: #fff;
+      font: inherit;
+    }
+    .search:focus { border-color: #9d83eb; box-shadow: 0 0 0 3px rgba(157, 131, 235, .15); }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 17px; }
+    .card {
+      display: flex;
+      min-height: 270px;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: linear-gradient(145deg, #1b1c28, #171821 72%);
+      transition: transform .18s ease, border-color .18s ease;
+    }
+    .card:hover { transform: translateY(-3px); border-color: rgba(185, 161, 255, .48); }
+    .art {
+      display: flex;
+      min-height: 104px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 19px 21px;
+      background:
+        radial-gradient(circle at 82% 35%, rgba(255, 255, 255, .2), transparent 21%),
+        linear-gradient(115deg, var(--tone), #252333 90%);
+    }
+    .art-mark { color: rgba(255, 255, 255, .96); font-size: 2.5rem; font-weight: 800; letter-spacing: -.08em; }
+    .art-type { color: rgba(255, 255, 255, .78); font-size: .68rem; font-weight: 750; letter-spacing: .15em; }
+    .card-content { display: flex; flex: 1; flex-direction: column; padding: 19px 20px 18px; }
+    .card-title-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+    h3 { margin: 0; font-size: 1.15rem; letter-spacing: -.025em; }
+    .version { flex: 0 0 auto; color: #cbbaff; font-size: .76rem; font-weight: 700; }
+    .description { margin: 11px 0 18px; color: #b5b4c1; font-size: .88rem; line-height: 1.55; }
+    .actions { display: flex; gap: 9px; margin-top: auto; }
+    .button {
+      display: inline-flex;
+      min-height: 37px;
+      align-items: center;
+      justify-content: center;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      color: #eeedf4;
+      font-size: .8rem;
+      font-weight: 650;
+      text-decoration: none;
+    }
+    .button:hover { background: rgba(255, 255, 255, .08); }
+    .button.primary { border-color: transparent; background: #c2adff; color: #211a34; }
+    .button.primary:hover { background: #d0c1ff; }
+    .state { padding: 38px 20px; border: 1px solid var(--line); border-radius: 15px; color: var(--muted); text-align: center; }
+    .footer { padding: 22px 0 30px; border-top: 1px solid var(--line); color: #858493; font-size: .82rem; }
+    .footer a { color: #cbbaff; text-decoration: none; }
+    .footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 850px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 580px) {
+      .shell { width: min(100% - 28px, 420px); }
+      .hero { padding: 56px 0 38px; }
+      .toolbar { align-items: stretch; flex-direction: column; }
+      .search { width: 100%; }
+      .grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
+  </style>
 </head>
 <body>
-  <h1>Latest releases</h1>
-  <ul id="releases"><li>Loading…</li></ul>
+  <header class="hero">
+    <div class="shell">
+      <p class="eyebrow">Independent audio software</p>
+      <h1>Dead Channel<br>Audio</h1>
+      <p class="intro">A collection of audio plugins and creative tools. Browse the projects, find out what each one does, and grab the latest release.</p>
+      <a class="hero-link" href="https://github.com/sl2365">More from sl2365 <span aria-hidden="true">&nbsp;↗</span></a>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div class="toolbar">
+      <div>
+        <h2>The plugins</h2>
+        <p class="count" id="count">Loading the collection…</p>
+      </div>
+      <label>
+        <span hidden>Search plugins</span>
+        <input class="search" id="search" type="search" placeholder="Search plugins…" autocomplete="off">
+      </label>
+    </div>
+    <div class="grid" id="plugins" aria-live="polite">
+      <div class="state">Finding plugins…</div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="shell">Projects and releases hosted on <a href="https://github.com/sl2365">GitHub</a>.</div>
+  </footer>
 
   <script>
-    const list = document.getElementById("releases");
+    const owner = "sl2365";
+    const grid = document.getElementById("plugins");
+    const count = document.getElementById("count");
+    const search = document.getElementById("search");
+    let plugins = [];
+    const tones = ["#7560c8", "#398f92", "#b26b73", "#6e7db4", "#af7a48", "#56866a"];
 
-    fetch("https://api.github.com/repos/sl2365/Afterglow/releases?per_page=10")
-      .then(response => {
-        if (!response.ok) throw new Error("Could not load releases");
-        return response.json();
-      })
-      .then(releases => {
-        list.replaceChildren();
-        releases
-          .filter(release => !release.draft && !release.prerelease)
-          .sort((a, b) => new Date(b.published_at) - new Date(a.published_at))
-          .slice(0, 5)
-          .forEach(release => {
-            const item = document.createElement("li");
-            const link = document.createElement("a");
-            link.href = release.html_url;
-            link.textContent = release.name || release.tag_name;
-            item.append(link);
-            list.append(item);
-          });
+    function makeLink(label, href, primary = false) {
+      const link = document.createElement("a");
+      link.className = primary ? "button primary" : "button";
+      link.href = href;
+      link.textContent = label;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      return link;
+    }
 
-        if (!list.children.length) list.textContent = "No releases found.";
-      })
-      .catch(() => {
-        list.textContent = "Could not load releases.";
-      });
+    function makeCard(repo, index) {
+      const card = document.createElement("article");
+      card.className = "card";
+
+      const art = document.createElement("div");
+      art.className = "art";
+      art.style.setProperty("--tone", tones[index % tones.length]);
+      const mark = document.createElement("span");
+      mark.className = "art-mark";
+      mark.textContent = repo.name.slice(0, 2).toUpperCase();
+      const type = document.createElement("span");
+      type.className = "art-type";
+      type.textContent = "AUDIO PLUGIN";
+      art.append(mark, type);
+
+      const content = document.createElement("div");
+      content.className = "card-content";
+      const titleRow = document.createElement("div");
+      titleRow.className = "card-title-row";
+      const title = document.createElement("h3");
+      title.textContent = repo.name;
+      titleRow.append(title);
+
+      if (repo.release) {
+        const version = document.createElement("span");
+        version.className = "version";
+        version.textContent = `v${repo.release.tag_name}`;
+        version.title = "Latest release";
+        titleRow.append(version);
+      }
+
+      const description = document.createElement("p");
+      description.className = "description";
+      description.textContent = repo.description || "Audio software project.";
+
+      const actions = document.createElement("div");
+      actions.className = "actions";
+      actions.append(makeLink("GitHub", repo.html_url));
+      const download = repo.release?.assets?.find(asset => asset.name && asset.browser_download_url);
+      if (download) {
+        actions.append(makeLink("Download", download.browser_download_url, true));
+      } else if (repo.release) {
+        actions.append(makeLink("Latest release", repo.release.html_url, true));
+      } else {
+        actions.append(makeLink("Releases", `${repo.html_url}/releases`, true));
+      }
+
+      content.append(titleRow, description, actions);
+      card.append(art, content);
+      return card;
+    }
+
+    function render() {
+      const query = search.value.trim().toLowerCase();
+      const shown = plugins.filter(repo =>
+        `${repo.name} ${repo.description || ""}`.toLowerCase().includes(query)
+      );
+      grid.replaceChildren();
+      count.textContent = `${shown.length} ${shown.length === 1 ? "plugin" : "plugins"}`;
+      if (!shown.length) {
+        const empty = document.createElement("div");
+        empty.className = "state";
+        empty.textContent = plugins.length ? "No plugins match that search." : "No repositories tagged with the plugin topic were found.";
+        grid.append(empty);
+        return;
+      }
+      shown.forEach((repo, index) => grid.append(makeCard(repo, index)));
+    }
+
+    async function loadPlugins() {
+      try {
+        const response = await fetch(`https://api.github.com/users/${owner}/repos?type=owner&per_page=100`);
+        if (!response.ok) throw new Error(`GitHub returned ${response.status}`);
+        const repositories = await response.json();
+        const tagged = repositories
+          .filter(repo => repo.topics?.includes("plugin"))
+          .sort((a, b) => a.name.localeCompare(b.name));
+        plugins = await Promise.all(tagged.map(async repo => {
+          try {
+            const releaseResponse = await fetch(`https://api.github.com/repos/${owner}/${encodeURIComponent(repo.name)}/releases/latest`);
+            if (releaseResponse.ok) repo.release = await releaseResponse.json();
+          } catch (error) {
+            console.warn(`Could not load the latest release for ${repo.name}.`, error);
+          }
+          return repo;
+        }));
+        render();
+      } catch (error) {
+        console.error("Could not load the plugin catalog.", error);
+        count.textContent = "The collection could not be loaded.";
+        const message = document.createElement("div");
+        message.className = "state";
+        message.textContent = "Could not load the plugin list from GitHub. Please try again later.";
+        grid.replaceChildren(message);
+      }
+    }
+
+    search.addEventListener("input", render);
+    loadPlugins();
   </script>
 </body>
 </html>
