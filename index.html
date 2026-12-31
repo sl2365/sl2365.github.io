@@ -160,6 +160,26 @@
     const search = document.getElementById("search");
     let plugins = [];
     const tones = ["#7560c8", "#398f92", "#b26b73", "#6e7db4", "#af7a48", "#56866a"];
+    const fallbackPlugins = [
+      { name: "Afterglow", description: "Multi-mode Delay plugin with Sequencer and preset browser" },
+      { name: "Crusher", description: "Multi-distortion plugin with Hump Crusher, an emulation of Camel Crusher including its filter and compressor." },
+      { name: "CSPiky64", description: "Updated 64-bit VST3 version of The CS Piky, with almost identical sound to the original 32-bit VST2 plugin." },
+      { name: "Dusk", description: "A filter plugin that lets you design your own filter models." },
+      { name: "Dynamis", description: "A multiband compressor, expander and limiter with reorderable routing." },
+      { name: "Expanse", description: "Algorithmic and convolution reverb with a hybrid mode for combining both engines." },
+      { name: "Icecream64", description: "A 64-bit homage to the old Icecream VST plugin by Cosmic Boy." },
+      { name: "PolyHostInterface", description: "Standalone and VST3 host for chaining VST2 and VST3 plugins." },
+      { name: "Prism", description: "A dynamic EQ with up to 16 points, individual filter types, settings and modulation." },
+      { name: "Radiance", description: "An enhancer for bass, drums, stereo and phase-related effects." },
+      { name: "Seqwencer", description: "Dual modulation and effects with PHI collaboration built in." },
+      { name: "Simulant", description: "Tape, vinyl and VHS simulation with effects for movement, echo and more." },
+      { name: "SV-Drummer", description: "Drum sample sequencer and pattern player." },
+      { name: "SV-Sampler", description: "Dual sample playback with tone shaping and a sequencer for each engine." },
+      { name: "Synth2", description: "A Windows version fork of Synth2, created in collaboration with OxoMusic." },
+      { name: "TapeStopper", description: "Inspired by the TapeStop and Slower VST2 plugins." },
+      { name: "Transform", description: "A vocal and pitch manipulation plugin." },
+      { name: "Vortex", description: "Multi-mode modulation for chorus, voice doubling, phaser and flanger effects." }
+    ];
 
     function makeLink(label, href, primary = false) {
       const link = document.createElement("a");
@@ -194,14 +214,6 @@
       title.textContent = repo.name;
       titleRow.append(title);
 
-      if (repo.release) {
-        const version = document.createElement("span");
-        version.className = "version";
-        version.textContent = `v${repo.release.tag_name}`;
-        version.title = "Latest release";
-        titleRow.append(version);
-      }
-
       const description = document.createElement("p");
       description.className = "description";
       description.textContent = repo.description || "Audio software project.";
@@ -209,10 +221,7 @@
       const actions = document.createElement("div");
       actions.className = "actions";
       actions.append(makeLink("GitHub", repo.html_url));
-      const download = repo.release?.assets?.find(asset => asset.name && asset.browser_download_url);
-      const downloadUrl = download
-        ? `https://github.com/${owner}/${encodeURIComponent(repo.name)}/releases/latest/download/${encodeURIComponent(download.name)}`
-        : repo.release?.html_url || `${repo.html_url}/releases`;
+      const downloadUrl = `https://github.com/${owner}/${encodeURIComponent(repo.name)}/releases/latest/download/${encodeURIComponent(repo.name)}.rar`;
       actions.append(makeLink("Download", downloadUrl, true));
 
       content.append(titleRow, description, actions);
@@ -242,27 +251,18 @@
         const response = await fetch(`https://api.github.com/users/${owner}/repos?type=owner&per_page=100`);
         if (!response.ok) throw new Error(`GitHub returned ${response.status}`);
         const repositories = await response.json();
-        const tagged = repositories
+        plugins = repositories
           .filter(repo => repo.topics?.includes("plugin"))
           .sort((a, b) => a.name.localeCompare(b.name));
-        plugins = await Promise.all(tagged.map(async repo => {
-          try {
-            const releaseResponse = await fetch(`https://api.github.com/repos/${owner}/${encodeURIComponent(repo.name)}/releases/latest`);
-            if (releaseResponse.ok) repo.release = await releaseResponse.json();
-          } catch (error) {
-            console.warn(`Could not load the latest release for ${repo.name}.`, error);
-          }
-          return repo;
-        }));
-        render();
+        if (plugins.length === 0) throw new Error("No plugin-tagged repositories were returned");
       } catch (error) {
-        console.error("Could not load the plugin catalog.", error);
-        count.textContent = "The collection could not be loaded.";
-        const message = document.createElement("div");
-        message.className = "state";
-        message.textContent = "Could not load the plugin list from GitHub. Please try again later.";
-        grid.replaceChildren(message);
+        console.warn("Using the saved plugin list because the live GitHub list could not be loaded.", error);
+        plugins = fallbackPlugins.map(repo => ({
+          ...repo,
+          html_url: `https://github.com/${owner}/${encodeURIComponent(repo.name)}`
+        }));
       }
+      render();
     }
 
     search.addEventListener("input", render);
