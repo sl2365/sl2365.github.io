@@ -96,7 +96,7 @@
     .button.primary { border-color: transparent; background: #c2adff; color: #211a34; }
     .button.primary:hover { background: #d0c1ff; }
     .release-badge { display: inline-flex; align-items: center; }
-    .release-badge img { display: block; height: 28px; width: auto; }
+    .release-badge img { display: block; width: 130px; height: 28px; }
     .state { padding: 38px 20px; border: 1px solid var(--line); border-radius: 15px; color: var(--muted); text-align: center; }
     .footer { padding: 22px 0 30px; border-top: 1px solid var(--line); color: #858493; font-size: .82rem; }
     .footer a { color: #cbbaff; text-decoration: none; }
@@ -242,7 +242,7 @@
       badgeLink.target = "_blank";
       badgeLink.rel = "noopener noreferrer";
       const badge = document.createElement("img");
-      badge.src = `https://img.shields.io/github/v/release/${owner}/${encodeURIComponent(repo.name)}?style=for-the-badge-square&logo=github&logoColor=white&color=orange`;
+      badge.src = `https://img.shields.io/github/v/release/${owner}/${encodeURIComponent(repo.name)}?style=for-the-badge-square&logo=github&logoColor=white&label=Download&color=orange`;
       badge.alt = `Download ${repo.name} latest release`;
       badgeLink.append(badge);
       actions.append(badgeLink);
