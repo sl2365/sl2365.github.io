@@ -1,4 +1,3 @@
-# Dead Channel Audio
 ![DCA](assets/dead-channel-audio.png)
 
 
