@@ -101,6 +101,8 @@
     .kvr-button img { display: block; width: 34px; height: auto; }
     .release-badge { display: inline-flex; align-items: center; }
     .release-badge img { display: block; width: 190px; height: 32px; }
+    .download-group { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .download-count { color: var(--muted); font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .76rem; line-height: 1.2; }
     .state { padding: 38px 20px; border: 1px solid var(--line); border-radius: 15px; color: var(--muted); text-align: center; }
     .footer { padding: 22px 0 30px; border-top: 1px solid var(--line); color: #858493; font-size: .82rem; }
     .footer a { color: #cbbaff; text-decoration: none; }
@@ -160,6 +162,7 @@
     const count = document.getElementById("count");
     const search = document.getElementById("search");
     let plugins = [];
+    let downloadStats = {};
     const badgeColors = {
       Afterglow: "0ea5e9",
       Crusher: "f97316",
@@ -292,7 +295,16 @@
       badge.src = `https://img.shields.io/github/v/release/${owner}/${encodeURIComponent(repo.name)}?style=for-the-badge-square&logo=github&logoColor=white&label=Download&color=${badgeColor}`;
       badge.alt = `Download ${repo.name} latest release`;
       badgeLink.append(badge);
-      actions.append(badgeLink);
+      const downloadGroup = document.createElement("div");
+      downloadGroup.className = "download-group";
+      const counts = downloadStats[repo.name] || {};
+      const countLabel = document.createElement("span");
+      countLabel.className = "download-count";
+      countLabel.textContent = `[ ${formatCount(counts.latest)} / ${formatCount(counts.total)} ]`;
+      countLabel.setAttribute("aria-label", `${formatCount(counts.latest)} latest downloads, ${formatCount(counts.total)} total downloads`);
+      countLabel.title = "Latest release downloads / total downloads across releases";
+      downloadGroup.append(badgeLink, countLabel);
+      actions.append(downloadGroup);
 
       content.append(titleRow, description, actions);
       card.append(content);
@@ -316,6 +328,24 @@
       shown.forEach(repo => grid.append(makeCard(repo)));
     }
 
+    function formatCount(value) {
+      return Number.isSafeInteger(value) && value >= 0
+        ? new Intl.NumberFormat().format(value)
+        : "—";
+    }
+
+    async function loadDownloadStats() {
+      try {
+        const response = await fetch(`data/download-stats.json?${Date.now()}`);
+        if (!response.ok) throw new Error(`Stats file returned ${response.status}`);
+        const data = await response.json();
+        downloadStats = data.plugins || {};
+      } catch (error) {
+        console.warn("Download counts could not be loaded.", error);
+      }
+      render();
+    }
+
     async function loadPlugins() {
       try {
         const response = await fetch(`https://api.github.com/users/${owner}/repos?type=owner&per_page=100`);
@@ -337,6 +367,7 @@
 
     search.addEventListener("input", render);
     loadPlugins();
+    loadDownloadStats();
   </script>
 </body>
 </html>
