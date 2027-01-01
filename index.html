@@ -102,7 +102,19 @@
     .release-badge { display: inline-flex; align-items: center; }
     .release-badge img { display: block; width: 190px; height: 32px; }
     .download-group { display: flex; flex-direction: column; align-items: center; gap: 4px; }
-    .download-count { color: var(--muted); font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .76rem; line-height: 1.2; }
+    .download-count {
+      display: flex;
+      width: 190px;
+      min-height: 24px;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: .76rem;
+      line-height: 1.2;
+    }
     .state { padding: 38px 20px; border: 1px solid var(--line); border-radius: 15px; color: var(--muted); text-align: center; }
     .footer { padding: 22px 0 30px; border-top: 1px solid var(--line); color: #858493; font-size: .82rem; }
     .footer a { color: #cbbaff; text-decoration: none; }
@@ -300,7 +312,7 @@
       const counts = downloadStats[repo.name] || {};
       const countLabel = document.createElement("span");
       countLabel.className = "download-count";
-      countLabel.textContent = `[ ${formatCount(counts.latest)} / ${formatCount(counts.total)} ]`;
+      countLabel.textContent = `${formatCount(counts.latest)} / ${formatCount(counts.total)}`;
       countLabel.setAttribute("aria-label", `${formatCount(counts.latest)} latest downloads, ${formatCount(counts.total)} total downloads`);
       countLabel.title = "Latest release downloads / total downloads across releases";
       downloadGroup.append(badgeLink, countLabel);
