@@ -95,6 +95,8 @@
     .button:hover { background: rgba(255, 255, 255, .08); }
     .button.primary { border-color: transparent; background: #c2adff; color: #211a34; }
     .button.primary:hover { background: #d0c1ff; }
+    .release-badge { display: inline-flex; align-items: center; }
+    .release-badge img { display: block; height: 28px; width: auto; }
     .state { padding: 38px 20px; border: 1px solid var(--line); border-radius: 15px; color: var(--muted); text-align: center; }
     .footer { padding: 22px 0 30px; border-top: 1px solid var(--line); color: #858493; font-size: .82rem; }
     .footer a { color: #cbbaff; text-decoration: none; }
@@ -122,8 +124,8 @@
     <div class="shell">
       <p class="eyebrow">Independent audio software</p>
       <img class="site-logo" src="assets/dead-channel-audio.png" alt="Dead Channel Audio">
-      <p class="intro">A collection of audio plugins and creative tools. Browse the projects, find out what each one does, and grab the latest release. Click the KVR Support button to visit KVR Audio Forum for that plugin.</p>
-      <a class="hero-link" href="https://github.com/sl2365">More from sl23 <span aria-hidden="true">&nbsp;↗</span></a>
+      <p class="intro">A collection of audio plugins and creative tools. Browse the projects, find out what each one does, and grab the latest release.</p>
+      <a class="hero-link" href="https://github.com/sl2365">More from sl2365 <span aria-hidden="true">&nbsp;↗</span></a>
     </div>
   </header>
 
@@ -234,7 +236,16 @@
       }
       actions.append(makeLink("GitHub", repo.html_url));
       const downloadUrl = `https://github.com/${owner}/${encodeURIComponent(repo.name)}/releases/latest/download/${encodeURIComponent(repo.name)}.rar`;
-      actions.append(makeLink("Download", downloadUrl, true));
+      const badgeLink = document.createElement("a");
+      badgeLink.className = "release-badge";
+      badgeLink.href = downloadUrl;
+      badgeLink.target = "_blank";
+      badgeLink.rel = "noopener noreferrer";
+      const badge = document.createElement("img");
+      badge.src = `https://img.shields.io/github/v/release/${owner}/${encodeURIComponent(repo.name)}?style=for-the-badge-square&logo=github&logoColor=white&color=orange`;
+      badge.alt = `Download ${repo.name} latest release`;
+      badgeLink.append(badge);
+      actions.append(badgeLink);
 
       content.append(titleRow, description, actions);
       card.append(content);
