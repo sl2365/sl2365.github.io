@@ -65,9 +65,9 @@
     .card {
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
-      gap: 5px 24px;
-      margin-bottom: 10px;
-      padding: 14px 16px;
+      gap: 3px 24px;
+      margin-bottom: 8px;
+      padding: 10px 16px;
       border: 1px solid var(--line);
       border-radius: 12px;
       background: rgba(255, 255, 255, .025);
@@ -77,8 +77,8 @@
     .card-title-row { grid-column: 1; grid-row: 1; display: flex; align-items: baseline; gap: 10px; }
     h3 { margin: 0; font-size: 1.2rem; letter-spacing: -.025em; }
     .version { flex: 0 0 auto; color: #cbbaff; font-size: .76rem; font-weight: 700; }
-    .description { grid-column: 1 / -1; grid-row: 2; margin: 0; color: #b5b4c1; font-size: .86rem; line-height: 1.5; }
-    .actions { grid-column: 2; grid-row: 1; display: flex; gap: 9px; align-items: center; }
+    .description { grid-column: 1; grid-row: 2; margin: 0; color: #b5b4c1; font-size: .86rem; line-height: 1.5; }
+    .actions { grid-column: 2; grid-row: 1 / span 2; display: flex; gap: 9px; align-items: flex-start; }
     .button {
       display: inline-flex;
       min-height: 32px;
@@ -101,11 +101,11 @@
     .kvr-button img { display: block; width: 34px; height: auto; }
     .release-badge { display: inline-flex; align-items: center; }
     .release-badge img { display: block; width: 190px; height: 32px; }
-    .download-group { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .download-group { display: flex; flex-direction: column; align-items: center; gap: 2px; }
     .download-count {
       display: flex;
       width: 190px;
-      min-height: 24px;
+      min-height: 20px;
       align-items: center;
       justify-content: center;
       border: 1px solid var(--line);
@@ -120,20 +120,21 @@
     .footer a { color: #cbbaff; text-decoration: none; }
     .footer a:hover { text-decoration: underline; }
 
+    @media (max-width: 700px) {
+      .card { grid-template-columns: 1fr; }
+      .card-title-row { grid-column: 1; grid-row: 1; }
+      .actions { grid-column: 1; grid-row: 2; }
+      .description { grid-column: 1; grid-row: 3; }
+    }
     @media (max-width: 580px) {
       .shell { width: min(100% - 28px, 420px); }
       .hero { padding: 56px 0 38px; }
       .toolbar { align-items: stretch; flex-direction: column; }
       .search { width: 100%; }
-      .card { gap: 8px 12px; padding: 12px; }
+      .card { gap: 6px; padding: 10px 12px; }
       .actions { gap: 6px; }
       .button { padding: 0 9px; font-size: .74rem; }
       .github-button, .kvr-button { padding: 0; }
-    }
-    @media (max-width: 380px) {
-      .card { grid-template-columns: 1fr; }
-      .actions { grid-column: 1; grid-row: 2; }
-      .description { grid-row: 3; }
     }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
   </style>
@@ -143,7 +144,7 @@
     <div class="shell">
       <p class="eyebrow">Independent audio software</p>
       <img class="site-logo" src="assets/dead-channel-audio.png" alt="Dead Channel Audio">
-      <p class="intro">A collection of audio plugins and creative tools. Browse the projects, find out what each one does, and grab the latest release. Click the KVR button to visit the KVR forum for support for that plugin.</p>
+      <p class="intro">A collection of audio plugins and creative tools. Browse the projects, find out what each one does, and grab the latest release. Click the KVR button to get support via the KVR forum.</p>
       <a class="hero-link" href="https://github.com/sl2365">More from sl23 <span aria-hidden="true">&nbsp;↗</span></a>
     </div>
   </header>
