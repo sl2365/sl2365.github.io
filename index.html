@@ -1,3 +1,6 @@
+Sure—open `index.html` in GitHub, click the pencil, select all, and replace it with everything below. Then click **Commit changes**.
+
+```html
 <!doctype html>
 <html lang="en">
 <head>
@@ -61,42 +64,25 @@
       font: inherit;
     }
     .search:focus { border-color: #9d83eb; box-shadow: 0 0 0 3px rgba(157, 131, 235, .15); }
-    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 17px; }
+    .grid { display: block; }
     .card {
-      display: flex;
-      min-height: 270px;
-      flex-direction: column;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      background: linear-gradient(145deg, #1b1c28, #171821 72%);
-      transition: transform .18s ease, border-color .18s ease;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 5px 24px;
+      padding: 14px 0;
     }
-    .card:hover { transform: translateY(-3px); border-color: rgba(185, 161, 255, .48); }
-    .art {
-      display: flex;
-      min-height: 104px;
-      align-items: center;
-      justify-content: space-between;
-      padding: 19px 21px;
-      background:
-        radial-gradient(circle at 82% 35%, rgba(255, 255, 255, .2), transparent 21%),
-        linear-gradient(115deg, var(--tone), #252333 90%);
-    }
-    .art-mark { color: rgba(255, 255, 255, .96); font-size: 2.5rem; font-weight: 800; letter-spacing: -.08em; }
-    .art-type { color: rgba(255, 255, 255, .78); font-size: .68rem; font-weight: 750; letter-spacing: .15em; }
-    .card-content { display: flex; flex: 1; flex-direction: column; padding: 19px 20px 18px; }
-    .card-title-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
-    h3 { margin: 0; font-size: 1.15rem; letter-spacing: -.025em; }
+    .card-content { display: contents; }
+    .card-title-row { grid-column: 1; grid-row: 1; display: flex; align-items: baseline; gap: 10px; }
+    h3 { margin: 0; font-size: 1rem; letter-spacing: -.025em; }
     .version { flex: 0 0 auto; color: #cbbaff; font-size: .76rem; font-weight: 700; }
-    .description { margin: 11px 0 18px; color: #b5b4c1; font-size: .88rem; line-height: 1.55; }
-    .actions { display: flex; gap: 9px; margin-top: auto; }
+    .description { grid-column: 1 / -1; grid-row: 2; margin: 0; color: #b5b4c1; font-size: .86rem; line-height: 1.5; }
+    .actions { grid-column: 2; grid-row: 1; display: flex; gap: 9px; align-items: center; }
     .button {
       display: inline-flex;
-      min-height: 37px;
+      min-height: 32px;
       align-items: center;
       justify-content: center;
-      padding: 0 12px;
+      padding: 0 11px;
       border: 1px solid var(--line);
       border-radius: 9px;
       color: #eeedf4;
@@ -112,13 +98,19 @@
     .footer a { color: #cbbaff; text-decoration: none; }
     .footer a:hover { text-decoration: underline; }
 
-    @media (max-width: 850px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 580px) {
       .shell { width: min(100% - 28px, 420px); }
       .hero { padding: 56px 0 38px; }
       .toolbar { align-items: stretch; flex-direction: column; }
       .search { width: 100%; }
-      .grid { grid-template-columns: 1fr; }
+      .card { gap: 8px 12px; }
+      .actions { gap: 6px; }
+      .button { padding: 0 9px; font-size: .74rem; }
+    }
+    @media (max-width: 380px) {
+      .card { grid-template-columns: 1fr; }
+      .actions { grid-column: 1; grid-row: 2; }
+      .description { grid-row: 3; }
     }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
   </style>
@@ -159,7 +151,6 @@
     const count = document.getElementById("count");
     const search = document.getElementById("search");
     let plugins = [];
-    const tones = ["#7560c8", "#398f92", "#b26b73", "#6e7db4", "#af7a48", "#56866a"];
     const fallbackPlugins = [
       { name: "Afterglow", description: "Multi-mode Delay plugin with Sequencer and preset browser" },
       { name: "Crusher", description: "Multi-distortion plugin with Hump Crusher, an emulation of Camel Crusher including its filter and compressor." },
@@ -191,20 +182,9 @@
       return link;
     }
 
-    function makeCard(repo, index) {
+    function makeCard(repo) {
       const card = document.createElement("article");
       card.className = "card";
-
-      const art = document.createElement("div");
-      art.className = "art";
-      art.style.setProperty("--tone", tones[index % tones.length]);
-      const mark = document.createElement("span");
-      mark.className = "art-mark";
-      mark.textContent = repo.name.slice(0, 2).toUpperCase();
-      const type = document.createElement("span");
-      type.className = "art-type";
-      type.textContent = "AUDIO PLUGIN";
-      art.append(mark, type);
 
       const content = document.createElement("div");
       content.className = "card-content";
@@ -225,7 +205,7 @@
       actions.append(makeLink("Download", downloadUrl, true));
 
       content.append(titleRow, description, actions);
-      card.append(art, content);
+      card.append(content);
       return card;
     }
 
@@ -243,7 +223,7 @@
         grid.append(empty);
         return;
       }
-      shown.forEach((repo, index) => grid.append(makeCard(repo, index)));
+      shown.forEach(repo => grid.append(makeCard(repo)));
     }
 
     async function loadPlugins() {
@@ -270,3 +250,4 @@
   </script>
 </body>
 </html>
+```
