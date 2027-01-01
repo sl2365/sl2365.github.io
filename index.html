@@ -96,7 +96,7 @@
     .button.primary { border-color: transparent; background: #c2adff; color: #211a34; }
     .button.primary:hover { background: #d0c1ff; }
     .release-badge { display: inline-flex; align-items: center; }
-    .release-badge img { display: block; width: 130px; height: 28px; }
+    .release-badge img { display: block; width: 190px; height: 32px; }
     .state { padding: 38px 20px; border: 1px solid var(--line); border-radius: 15px; color: var(--muted); text-align: center; }
     .footer { padding: 22px 0 30px; border-top: 1px solid var(--line); color: #858493; font-size: .82rem; }
     .footer a { color: #cbbaff; text-decoration: none; }
@@ -155,6 +155,26 @@
     const count = document.getElementById("count");
     const search = document.getElementById("search");
     let plugins = [];
+    const badgeColors = {
+      Afterglow: "0ea5e9",
+      Crusher: "f97316",
+      CSPiky64: "a855f7",
+      Dusk: "6366f1",
+      Dynamis: "ef4444",
+      Expanse: "14b8a6",
+      Icecream64: "ec4899",
+      PolyHostInterface: "22c55e",
+      Prism: "8b5cf6",
+      Radiance: "eab308",
+      Seqwencer: "06b6d4",
+      Simulant: "d946ef",
+      "SV-Drummer": "84cc16",
+      "SV-Sampler": "f59e0b",
+      Synth2: "3b82f6",
+      TapeStopper: "f43f5e",
+      Transform: "10b981",
+      Vortex: "64748b"
+    };
     const kvrLinks = {
       Afterglow: ["https://www.kvraudio.com/forum/viewtopic.php?t=634630"],
       Crusher: ["https://www.kvraudio.com/forum/viewtopic.php?t=635637"],
@@ -242,7 +262,8 @@
       badgeLink.target = "_blank";
       badgeLink.rel = "noopener noreferrer";
       const badge = document.createElement("img");
-      badge.src = `https://img.shields.io/github/v/release/${owner}/${encodeURIComponent(repo.name)}?style=for-the-badge-square&logo=github&logoColor=white&label=Download&color=orange`;
+      const badgeColor = badgeColors[repo.name] || "8b5cf6";
+      badge.src = `https://img.shields.io/github/v/release/${owner}/${encodeURIComponent(repo.name)}?style=for-the-badge-square&logo=github&logoColor=white&label=Download&color=${badgeColor}`;
       badge.alt = `Download ${repo.name} latest release`;
       badgeLink.append(badge);
       actions.append(badgeLink);
