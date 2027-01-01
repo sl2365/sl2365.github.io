@@ -256,8 +256,9 @@
       if (forums.length) {
         const supportLink = makeLink("", forums[0]);
         supportLink.classList.add("kvr-button");
-        supportLink.setAttribute("aria-label", `KVR Support for ${repo.name}`);
-        supportLink.title = "KVR Support";
+        const firstForumLabel = repo.name === "PolyHostInterface" ? "KVR Effects Forum" : "KVR Support";
+        supportLink.setAttribute("aria-label", `${firstForumLabel} for ${repo.name}`);
+        supportLink.title = firstForumLabel;
         const supportLogo = document.createElement("img");
         supportLogo.src = "assets/kvr-logo.png";
         supportLogo.alt = "KVR";
@@ -266,8 +267,8 @@
         if (repo.name === "PolyHostInterface" && forums[1]) {
           const synthForumLink = makeLink("", forums[1]);
           synthForumLink.classList.add("kvr-button");
-          synthForumLink.setAttribute("aria-label", "KVR Synth Forum for PolyHostInterface");
-          synthForumLink.title = "KVR Synth Forum";
+          synthForumLink.setAttribute("aria-label", "KVR Hosts Forum for PolyHostInterface");
+          synthForumLink.title = "KVR Hosts Forum";
           const synthForumLogo = document.createElement("img");
           synthForumLogo.src = "assets/kvr-logo.png";
           synthForumLogo.alt = "KVR";
