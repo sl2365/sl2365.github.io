@@ -153,6 +153,29 @@
     const count = document.getElementById("count");
     const search = document.getElementById("search");
     let plugins = [];
+    const kvrLinks = {
+      Afterglow: ["https://www.kvraudio.com/forum/viewtopic.php?t=634630"],
+      Crusher: ["https://www.kvraudio.com/forum/viewtopic.php?t=635637"],
+      CSPiky64: ["https://www.kvraudio.com/forum/viewtopic.php?t=633054"],
+      Dusk: ["https://www.kvraudio.com/forum/viewtopic.php?t=635327"],
+      Dynamis: ["https://www.kvraudio.com/forum/viewtopic.php?t=636963"],
+      Expanse: ["https://www.kvraudio.com/forum/viewtopic.php?t=636162"],
+      Icecream64: ["https://www.kvraudio.com/forum/viewtopic.php?t=224893&start=15"],
+      PolyHostInterface: [
+        "https://www.kvraudio.com/forum/viewtopic.php?t=631827",
+        "https://www.kvraudio.com/forum/viewtopic.php?t=630940"
+      ],
+      Prism: ["https://www.kvraudio.com/forum/viewtopic.php?t=636486"],
+      Radiance: ["https://www.kvraudio.com/forum/viewtopic.php?t=636737"],
+      Seqwencer: ["https://www.kvraudio.com/forum/viewtopic.php?t=633517"],
+      Simulant: ["https://www.kvraudio.com/forum/viewtopic.php?t=635935"],
+      "SV-Drummer": ["https://www.kvraudio.com/forum/viewtopic.php?t=633842"],
+      "SV-Sampler": ["https://www.kvraudio.com/forum/viewtopic.php?t=636026"],
+      Synth2: ["https://www.kvraudio.com/forum/viewtopic.php?t=635267"],
+      TapeStopper: ["https://www.kvraudio.com/forum/viewtopic.php?t=633186"],
+      Transform: ["https://www.kvraudio.com/forum/viewtopic.php?t=635739"],
+      Vortex: ["https://www.kvraudio.com/forum/viewtopic.php?t=635428"]
+    };
     const fallbackPlugins = [
       { name: "Afterglow", description: "Multi-mode Delay plugin with Sequencer and preset browser" },
       { name: "Crusher", description: "Multi-distortion plugin with Hump Crusher, an emulation of Camel Crusher including its filter and compressor." },
@@ -202,6 +225,13 @@
 
       const actions = document.createElement("div");
       actions.className = "actions";
+      const forums = kvrLinks[repo.name] || [];
+      if (forums.length) {
+        actions.append(makeLink("KVR Support", forums[0]));
+        if (repo.name === "PolyHostInterface" && forums[1]) {
+          actions.append(makeLink("KVR Synth Forum", forums[1]));
+        }
+      }
       actions.append(makeLink("GitHub", repo.html_url));
       const downloadUrl = `https://github.com/${owner}/${encodeURIComponent(repo.name)}/releases/latest/download/${encodeURIComponent(repo.name)}.rar`;
       actions.append(makeLink("Download", downloadUrl, true));
