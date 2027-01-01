@@ -97,6 +97,8 @@
     .button.primary:hover { background: #d0c1ff; }
     .github-button { width: 36px; height: 36px; padding: 0; border-radius: 10px; }
     .github-button svg { display: block; width: 20px; height: 20px; fill: currentColor; }
+    .kvr-button { width: 44px; height: 36px; padding: 0 5px; border-radius: 10px; }
+    .kvr-button img { display: block; width: 34px; height: auto; }
     .release-badge { display: inline-flex; align-items: center; }
     .release-badge img { display: block; width: 190px; height: 32px; }
     .state { padding: 38px 20px; border: 1px solid var(--line); border-radius: 15px; color: var(--muted); text-align: center; }
@@ -112,6 +114,7 @@
       .card { gap: 8px 12px; padding: 12px; }
       .actions { gap: 6px; }
       .button { padding: 0 9px; font-size: .74rem; }
+      .github-button, .kvr-button { padding: 0; }
     }
     @media (max-width: 380px) {
       .card { grid-template-columns: 1fr; }
@@ -251,9 +254,25 @@
       actions.className = "actions";
       const forums = kvrLinks[repo.name] || [];
       if (forums.length) {
-        actions.append(makeLink("KVR Support", forums[0]));
+        const supportLink = makeLink("", forums[0]);
+        supportLink.classList.add("kvr-button");
+        supportLink.setAttribute("aria-label", `KVR Support for ${repo.name}`);
+        supportLink.title = "KVR Support";
+        const supportLogo = document.createElement("img");
+        supportLogo.src = "assets/kvr-logo.png";
+        supportLogo.alt = "KVR";
+        supportLink.append(supportLogo);
+        actions.append(supportLink);
         if (repo.name === "PolyHostInterface" && forums[1]) {
-          actions.append(makeLink("KVR Synth Forum", forums[1]));
+          const synthForumLink = makeLink("", forums[1]);
+          synthForumLink.classList.add("kvr-button");
+          synthForumLink.setAttribute("aria-label", "KVR Synth Forum for PolyHostInterface");
+          synthForumLink.title = "KVR Synth Forum";
+          const synthForumLogo = document.createElement("img");
+          synthForumLogo.src = "assets/kvr-logo.png";
+          synthForumLogo.alt = "KVR";
+          synthForumLink.append(synthForumLogo);
+          actions.append(synthForumLink);
         }
       }
       const githubLink = makeLink("GitHub", repo.html_url);
