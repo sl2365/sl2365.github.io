@@ -3,8 +3,8 @@
 I have created this repo as a way for users to locate all my plugins in one place.
 Just visit this link: https://sl2365.github.io/
 
-[Afterglow - Github](https://github.com/sl2365/Afterglow)
-[Afterglow - KVR Forum](https://www.kvraudio.com/forum/viewtopic.php?t=634630)
+- [Afterglow - Github](https://github.com/sl2365/Afterglow)
+- [Afterglow - KVR Forum](https://www.kvraudio.com/forum/viewtopic.php?t=634630)
 
 [Crusher - Github](https://github.com/sl2365/Crusher)
 [Crusher - KVR Forum](https://www.kvraudio.com/forum/viewtopic.php?t=635637)
