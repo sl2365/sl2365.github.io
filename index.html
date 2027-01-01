@@ -95,6 +95,8 @@
     .button:hover { background: rgba(255, 255, 255, .08); }
     .button.primary { border-color: transparent; background: #c2adff; color: #211a34; }
     .button.primary:hover { background: #d0c1ff; }
+    .github-button { width: 36px; height: 36px; padding: 0; border-radius: 10px; }
+    .github-button svg { display: block; width: 20px; height: 20px; fill: currentColor; }
     .release-badge { display: inline-flex; align-items: center; }
     .release-badge img { display: block; width: 190px; height: 32px; }
     .state { padding: 38px 20px; border: 1px solid var(--line); border-radius: 15px; color: var(--muted); text-align: center; }
@@ -254,7 +256,11 @@
           actions.append(makeLink("KVR Synth Forum", forums[1]));
         }
       }
-      actions.append(makeLink("GitHub", repo.html_url));
+      const githubLink = makeLink("GitHub", repo.html_url);
+      githubLink.classList.add("github-button");
+      githubLink.setAttribute("aria-label", `${repo.name} on GitHub`);
+      githubLink.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.31-3.76-1.31-.51-1.29-1.24-1.63-1.24-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.47 2.21 3.13 1.57.1-.72.39-1.21.7-1.49-2.47-.28-5.06-1.23-5.06-5.49 0-1.21.43-2.2 1.15-2.98-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.05-1.14 3.05-1.14.61 1.53.23 2.67.11 2.95.72.78 1.15 1.77 1.15 2.98 0 4.27-2.6 5.2-5.08 5.48.4.35.75 1.02.75 2.06v3.04c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg>';
+      actions.append(githubLink);
       const downloadUrl = `https://github.com/${owner}/${encodeURIComponent(repo.name)}/releases/latest/download/${encodeURIComponent(repo.name)}.rar`;
       const badgeLink = document.createElement("a");
       badgeLink.className = "release-badge";
