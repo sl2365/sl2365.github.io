@@ -1,4 +1,4 @@
-Sure—open `index.html` in GitHub, click the pencil, select all, and replace it with everything below. Then click **Commit changes**.
+I added a rounded border around each plugin’s name, links, and description. To apply it, replace all of `index.html` on GitHub with this updated version, then commit the change:
 
 ```html
 <!doctype html>
@@ -69,8 +69,13 @@ Sure—open `index.html` in GitHub, click the pencil, select all, and replace it
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
       gap: 5px 24px;
-      padding: 14px 0;
+      margin-bottom: 10px;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .025);
     }
+    .card:hover { border-color: rgba(185, 161, 255, .48); }
     .card-content { display: contents; }
     .card-title-row { grid-column: 1; grid-row: 1; display: flex; align-items: baseline; gap: 10px; }
     h3 { margin: 0; font-size: 1rem; letter-spacing: -.025em; }
@@ -103,7 +108,7 @@ Sure—open `index.html` in GitHub, click the pencil, select all, and replace it
       .hero { padding: 56px 0 38px; }
       .toolbar { align-items: stretch; flex-direction: column; }
       .search { width: 100%; }
-      .card { gap: 8px 12px; }
+      .card { gap: 8px 12px; padding: 12px; }
       .actions { gap: 6px; }
       .button { padding: 0 9px; font-size: .74rem; }
     }
